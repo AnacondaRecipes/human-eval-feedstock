@@ -33,5 +33,8 @@ requirements:
 test:
   imports:
     - human_eval
+  requires:
+    - python
+    - pip
   commands:
     - pip check
