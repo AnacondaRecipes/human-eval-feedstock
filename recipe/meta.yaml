@@ -4,3 +4,8 @@
 package:
   name: {{ name }}
   version: {{ version }}
+
+source:
+  - url: https://pypi.io/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
+    sha256: 03ee63d3fbbb6fecbc5dfae58381fc655004ad86caafeb141ca2169c63648766
+
