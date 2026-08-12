@@ -30,3 +30,6 @@ requirements:
     - fire
     - numpy
 
+test:
+  imports:
+    - human_eval
