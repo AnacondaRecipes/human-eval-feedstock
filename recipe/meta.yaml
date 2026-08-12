@@ -1,0 +1,6 @@
+{% set name = "human-eval" %}
+{% set version = "1.0.3" %}
+
+package:
+  name: {{ name }}
+  version: {{ version }}
