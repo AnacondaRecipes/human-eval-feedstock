@@ -14,3 +14,14 @@ build:
   script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
   entry_points:
     - evaluate_functional_correctness = human_eval.evaluate_functional_correctness:main
+
+requirements:
+  host:
+    - python
+    - pip
+  run:
+    - python
+    - tqdm
+    - fire
+    - numpy
+
