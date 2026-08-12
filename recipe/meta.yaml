@@ -39,3 +39,5 @@ test:
   commands:
     - pip check
     - python -c "from importlib.metadata import version; assert(version('{{ name }}')=='{{ version }}')"
+    # minimal package without tests, run a basic CLI check instead.
+    - evaluate_functional_correctness --help
