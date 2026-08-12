@@ -8,6 +8,9 @@ package:
 source:
   - url: https://pypi.io/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
     sha256: 03ee63d3fbbb6fecbc5dfae58381fc655004ad86caafeb141ca2169c63648766
+  # required file 'requirements.txt' is missing from tarball.
+  - path: requirements.txt
+    sha256: eccea7623d46bd795f2257da161a162bae2429b1e5ffa5dd8ba92968e164d18f
 
 build:
   number: 0
