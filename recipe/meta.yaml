@@ -33,3 +33,5 @@ requirements:
 test:
   imports:
     - human_eval
+  commands:
+    - pip check
