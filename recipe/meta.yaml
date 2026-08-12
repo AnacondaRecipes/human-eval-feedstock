@@ -41,3 +41,17 @@ test:
     - python -c "from importlib.metadata import version; assert(version('{{ name }}')=='{{ version }}')"
     # minimal package without tests, run a basic CLI check instead.
     - evaluate_functional_correctness --help
+
+about:
+  summary: Code for the paper "Evaluating Large Language Models Trained on Code"
+  license: MIT
+  license_file: LICENSE
+  license_family: MIT
+  home: https://github.com/openai/human-eval
+  description: This is an evaluation harness for the HumanEval problem solving dataset described in the paper "Evaluating Large Language Models Trained on Code".
+  dev_url: https://github.com/openai/human-eval
+  doc_url: https://github.com/openai/human-eval
+
+extra:
+  recipe-maintainers:
+    - TS-ANC
