@@ -1,0 +1,57 @@
+{% set name = "human-eval" %}
+{% set version = "1.0.3" %}
+
+package:
+  name: {{ name }}
+  version: {{ version }}
+
+source:
+  - url: https://pypi.io/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
+    sha256: 03ee63d3fbbb6fecbc5dfae58381fc655004ad86caafeb141ca2169c63648766
+  # required file 'requirements.txt' is missing from tarball.
+  - path: requirements.txt
+    sha256: eccea7623d46bd795f2257da161a162bae2429b1e5ffa5dd8ba92968e164d18f
+
+build:
+  number: 0
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  entry_points:
+    - evaluate_functional_correctness = human_eval.evaluate_functional_correctness:main
+
+requirements:
+  host:
+    - python
+    - pip
+    # setup.py is for this one is using pkg_resources resources which is no longer available since v81.
+    - setuptools <81
+  run:
+    - python
+    - tqdm
+    - fire
+    - numpy
+
+test:
+  imports:
+    - human_eval
+  requires:
+    - python
+    - pip
+  commands:
+    - pip check
+    - python -c "from importlib.metadata import version; assert(version('{{ name }}')=='{{ version }}')"
+    # minimal package without tests, run a basic CLI check instead.
+    - evaluate_functional_correctness --help
+
+about:
+  summary: Code for the paper "Evaluating Large Language Models Trained on Code"
+  license: MIT
+  license_file: LICENSE
+  license_family: MIT
+  home: https://github.com/openai/human-eval
+  description: This is an evaluation harness for the HumanEval problem solving dataset described in the paper "Evaluating Large Language Models Trained on Code".
+  dev_url: https://github.com/openai/human-eval
+  doc_url: https://github.com/openai/human-eval
+
+extra:
+  recipe-maintainers:
+    - TS-ANC
